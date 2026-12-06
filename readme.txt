@@ -1,10 +1,10 @@
-=== Campaign Link Inspector ===
+=== LW Campaign Link Inspector ===
 Contributors: lwitsolutions
 Tags: analytics, campaign, utm, links, marketing
 Requires at least: 6.2
-Tested up to: 7.2
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.1
+Stable tag: 0.4.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,8 +12,11 @@ Inspect campaign links in stored WordPress posts and pages. No tracking, account
 
 == Description ==
 
-Campaign Link Inspector finds questionable campaign parameters in saved anchor links.
+LW Campaign Link Inspector finds questionable campaign parameters in saved anchor links.
 Open Tools > Campaign Links and inspect content in batches, with an edit link for each finding.
+
+UTM parameters (utm_source, utm_medium, utm_campaign, utm_term, utm_content) are tags in a
+link address that analytics tools use to attribute visits to a campaign.
 
 Checks include repeated or empty UTM parameters, parameter capitalization,
 source/medium capitalization, whitespace, malformed percent encoding, missing
@@ -41,26 +44,32 @@ Existing WordPress access/server logs and other plugins are outside this plugin'
 
 = Interpretation =
 
-Same-host UTM links need review, not automatic removal. GA4 does not create a new
-session just because a campaign changes. Source, medium and campaign are a
+Same-host UTM links need review, not automatic removal. According to Google's documentation
+(linked below), a campaign change alone does not start a new GA4 session. Source, medium and campaign are a
 recommended consistent set, not a claim that every possible campaign needs all three.
 Potential sensitive-data checks are heuristic and not exhaustive.
 
-Reference: https://support.google.com/analytics/answer/11080067
-Reference: https://support.google.com/analytics/answer/11242841
+Google Analytics Help, article 11080067: https://support.google.com/analytics/answer/11080067
+Google Analytics Help, article 11242841: https://support.google.com/analytics/answer/11242841
 
 == Installation ==
 
-1. Upload the campaign-link-inspector folder to wp-content/plugins, or install the ZIP.
-2. Activate Campaign Link Inspector.
-3. Open Tools > Campaign Links as an administrator.
-4. Start the scan, review each batch, export if needed, and edit content manually.
+1. Upload the lw-campaign-link-inspector folder to wp-content/plugins, or install the ZIP.
+2. Activate LW Campaign Link Inspector. There are no settings.
+
+= How to use =
+
+1. Go to Tools > Campaign Links (administrators only).
+2. Click "Start / restart scan". The first 10 posts and pages are read.
+3. Review the findings in the table: "Likely broken", "Naming to review" or "Recommendation or scope". Each row names the content item, the link position and the check.
+4. Use "Edit content" to fix a link by hand in the editor, then click "Next batch" to read the next 10 items.
+5. Optional: "Export this batch as CSV" saves the findings of the current batch in your browser.
 
 == Frequently Asked Questions ==
 
 = Does it change or visit my links? =
 
-No. It reads saved content only. It never requests the link targets.
+No. It reads saved content only and does not request the link targets.
 
 = Does it work without Google Analytics? =
 
@@ -80,6 +89,12 @@ files is sufficient; manually downloaded CSV files remain wherever they were sav
 1. Scan report under Tools > Campaign Links: each finding names the content item, the link position and a review hint. Query values are omitted from the report.
 
 == Changelog ==
+
+= 0.4.0 =
+* Renamed to LW Campaign Link Inspector (slug and text domain lw-campaign-link-inspector).
+* The placeholders "[unparseable URL]" and "[values omitted]" in report URLs are translatable.
+* The "Items" range of a batch counts every item read, also those skipped for missing edit rights.
+* Readme: usage instructions, tested up to WordPress 7.1.
 
 = 0.3.1 =
 * The fact chips, "Scope, limits and privacy", the empty state, the confirmation and the scan progress strip share one width, so their right edges line up.

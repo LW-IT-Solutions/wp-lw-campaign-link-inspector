@@ -16,17 +16,17 @@ class CPLI_Inspector {
 	 */
 	public static function rules() {
 		return array(
-			'duplicate' => __( 'Repeated campaign parameter; receivers may interpret duplicates differently.', 'campaign-link-inspector' ),
-			'empty'     => __( 'Empty campaign value.', 'campaign-link-inspector' ),
-			'case'      => __( 'Campaign parameter name uses unexpected capitalization.', 'campaign-link-inspector' ),
-			'valuecase' => __( 'Source or medium contains uppercase letters; review naming consistency.', 'campaign-link-inspector' ),
-			'missing'   => __( 'Consider supplying source, medium and campaign together; one or more are absent.', 'campaign-link-inspector' ),
-			'internal'  => __( 'Campaign parameters on a same-host or relative link: review whether this represents a new campaign interaction. GA4 does not start a new session merely because the campaign changes.', 'campaign-link-inspector' ),
-			'space'     => __( 'Campaign value contains leading/trailing whitespace or control characters.', 'campaign-link-inspector' ),
-			'encoding'  => __( 'Malformed percent encoding in the query string.', 'campaign-link-inspector' ),
-			'fragment'  => __( 'Campaign-looking parameters appear in the fragment, not the query string.', 'campaign-link-inspector' ),
-			'sensitive'=> __( 'Possible email address or sensitive parameter name. Review manually; this is not exhaustive detection.', 'campaign-link-inspector' ),
-			'limit'    => __( 'This content item was only partly inspected because a documented safety limit was reached.', 'campaign-link-inspector' ),
+			'duplicate' => __( 'Repeated campaign parameter; receivers may interpret duplicates differently.', 'lw-campaign-link-inspector' ),
+			'empty'     => __( 'Empty campaign value.', 'lw-campaign-link-inspector' ),
+			'case'      => __( 'Campaign parameter name uses unexpected capitalization.', 'lw-campaign-link-inspector' ),
+			'valuecase' => __( 'Source or medium contains uppercase letters; review naming consistency.', 'lw-campaign-link-inspector' ),
+			'missing'   => __( 'Consider supplying source, medium and campaign together; one or more are absent.', 'lw-campaign-link-inspector' ),
+			'internal'  => __( 'Campaign parameters on a same-host or relative link: review whether this represents a new campaign interaction. GA4 does not start a new session merely because the campaign changes.', 'lw-campaign-link-inspector' ),
+			'space'     => __( 'Campaign value contains leading/trailing whitespace or control characters.', 'lw-campaign-link-inspector' ),
+			'encoding'  => __( 'Malformed percent encoding in the query string.', 'lw-campaign-link-inspector' ),
+			'fragment'  => __( 'Campaign-looking parameters appear in the fragment, not the query string.', 'lw-campaign-link-inspector' ),
+			'sensitive' => __( 'Possible email address or sensitive parameter name. Review manually; this is not exhaustive detection.', 'lw-campaign-link-inspector' ),
+			'limit'     => __( 'This content item was only partly inspected because a documented safety limit was reached.', 'lw-campaign-link-inspector' ),
 		);
 	}
 
@@ -35,17 +35,17 @@ class CPLI_Inspector {
 	 */
 	public static function labels() {
 		return array(
-			'duplicate' => __( 'Repeated parameter', 'campaign-link-inspector' ),
-			'empty'     => __( 'Empty value', 'campaign-link-inspector' ),
-			'case'      => __( 'Parameter name case', 'campaign-link-inspector' ),
-			'valuecase' => __( 'Uppercase source/medium', 'campaign-link-inspector' ),
-			'missing'   => __( 'Incomplete set', 'campaign-link-inspector' ),
-			'internal'  => __( 'Same-host link', 'campaign-link-inspector' ),
-			'space'     => __( 'Whitespace', 'campaign-link-inspector' ),
-			'encoding'  => __( 'Broken encoding', 'campaign-link-inspector' ),
-			'fragment'  => __( 'Parameters in fragment', 'campaign-link-inspector' ),
-			'sensitive' => __( 'Possible personal data', 'campaign-link-inspector' ),
-			'limit'     => __( 'Partly inspected', 'campaign-link-inspector' ),
+			'duplicate' => __( 'Repeated parameter', 'lw-campaign-link-inspector' ),
+			'empty'     => __( 'Empty value', 'lw-campaign-link-inspector' ),
+			'case'      => __( 'Parameter name case', 'lw-campaign-link-inspector' ),
+			'valuecase' => __( 'Uppercase source/medium', 'lw-campaign-link-inspector' ),
+			'missing'   => __( 'Incomplete set', 'lw-campaign-link-inspector' ),
+			'internal'  => __( 'Same-host link', 'lw-campaign-link-inspector' ),
+			'space'     => __( 'Whitespace', 'lw-campaign-link-inspector' ),
+			'encoding'  => __( 'Broken encoding', 'lw-campaign-link-inspector' ),
+			'fragment'  => __( 'Parameters in fragment', 'lw-campaign-link-inspector' ),
+			'sensitive' => __( 'Possible personal data', 'lw-campaign-link-inspector' ),
+			'limit'     => __( 'Partly inspected', 'lw-campaign-link-inspector' ),
 		);
 	}
 
@@ -183,7 +183,7 @@ class CPLI_Inspector {
 	public static function report_url( $href ) {
 		$parts = wp_parse_url( trim( $href ) );
 		if ( false === $parts ) {
-			return '[unparseable URL]';
+			return __( '[unparseable URL]', 'lw-campaign-link-inspector' );
 		}
 		$out = isset( $parts['scheme'] ) ? $parts['scheme'] . '://' : '';
 		if ( isset( $parts['host'] ) ) {
@@ -192,7 +192,7 @@ class CPLI_Inspector {
 		}
 		$out .= isset( $parts['path'] ) ? $parts['path'] : '';
 		if ( isset( $parts['query'] ) ) {
-			$out .= '?[values omitted]';
+			$out .= '?' . __( '[values omitted]', 'lw-campaign-link-inspector' );
 		}
 		return $out;
 	}

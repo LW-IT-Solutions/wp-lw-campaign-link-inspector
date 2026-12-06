@@ -1,4 +1,4 @@
-# Campaign Link Inspector
+# LW Campaign Link Inspector
 
 Inspect campaign links in stored WordPress posts and pages. No tracking, account, external requests or automatic link changes.
 

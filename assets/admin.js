@@ -105,7 +105,7 @@
         const first = (batch - 1) * 10 + 1;
         const withFindings = rows.filter(row => row.position).length;
         [
-            [text.page, batch, result.posts ? format(text.range, [first, first + result.posts - 1]) : '', ''],
+            [text.page, batch, result.items ? format(text.range, [first, first + result.items - 1]) : '', ''],
             [text.posts, result.posts, '', ''],
             [text.links, result.links, '', ''],
             [text.findings, withFindings, '', withFindings ? 'is-warn' : 'is-ok'],
