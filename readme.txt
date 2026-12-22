@@ -26,7 +26,7 @@ Checks:
   HTML entities such as "&amp;amp;" in the address, malformed percent encoding, campaign parameters
   in the fragment, repeated or empty campaign parameters.
 * Naming to review: unknown utm_ names (possible typos, with a suggestion), whitespace, parameter
-  name capitalization, uppercase source or medium, campaign links to the own site.
+  name capitalization, uppercase source or medium, campaign links to the same site.
 * Recommendation or scope: missing source, medium or campaign, a medium that matches none of the
   medium rules of the GA4 default channel groups, and items that were only partly inspected.
 
