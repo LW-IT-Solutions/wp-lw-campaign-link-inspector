@@ -40,6 +40,19 @@ class CPLI_Inspector {
 		);
 	}
 
+	/** Descriptions of the given checks, in the order of the codes: the report pairs them with the fixes by position.
+	 * @param array $codes Rule identifiers.
+	 * @return array Descriptions.
+	 */
+	private static function messages( $codes ) {
+		$rules = self::rules();
+		$out   = array();
+		foreach ( $codes as $code ) {
+			$out[] = $rules[ $code ];
+		}
+		return $out;
+	}
+
 	/** Short, translatable fix hints per check.
 	 * @return array Rule map.
 	 */
@@ -465,7 +478,7 @@ class CPLI_Inspector {
 						'fields'   => self::fields( $href ),
 						'codes'    => $found['codes'],
 						'suggest'  => $found['suggest'],
-						'messages' => array_values( array_intersect_key( self::rules(), array_flip( $found['codes'] ) ) ),
+						'messages' => self::messages( $found['codes'] ),
 					);
 					$open             = count( $result['rows'] ) - 1;
 					$text             = '';

@@ -65,6 +65,8 @@
     const seen = new Map();
     let rows = [], busy = false, auto = false, stopWanted = false, controller = null;
     let filter = '', kindFilter = '', query = '', limit = PAGE, total = 0, endBatch = 0, lastBatch = 0;
+    // Options of the running report: a batch read again must come from the same list, even if the boxes changed since.
+    let used = {types: '', unpublished: '1'};
     let dirty = false, lastAction = null, singleMode = postId > 0, shownBatch = 0;
 
     function el(tag, className, content) {
@@ -593,7 +595,7 @@
     async function request(number) {
         controller = new AbortController();
         const data = new URLSearchParams({action: 'cpli_scan', nonce: CPLI.nonce, batch: String(number),
-            types: types().join(','), unpublished: unpublished.checked ? '1' : '0'});
+            types: used.types, unpublished: used.unpublished});
         if (singleMode) data.set('post', String(postId));
         let response;
         try {
@@ -648,9 +650,12 @@
     // Reads one batch (again) or, with all = true, every following batch until the end or "Stop".
     async function scan(number, all, focusBack) {
         if (busy) return;
-        if (!singleMode && !types().length) {
-            notice('warning', [text.noTypes]);
-            return;
+        if (!seen.size) {
+            if (!singleMode && !types().length) {
+                notice('warning', [text.noTypes]);
+                return;
+            }
+            used = {types: types().join(','), unpublished: unpublished.checked ? '1' : '0'};
         }
         busy = true;
         auto = !!all;
